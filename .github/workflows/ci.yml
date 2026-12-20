@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  shell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ShellCheck (errors fail the build)
+        run: shellcheck --severity=error screenshot-functions.sh tests/test-screenshot-functions.sh
+
+      - name: Run tests
+        run: bash tests/test-screenshot-functions.sh
+
+  powershell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: PSScriptAnalyzer (errors fail the build)
+        shell: pwsh
+        run: |
+          Install-Module PSScriptAnalyzer -Scope CurrentUser -Force
+          $results = Invoke-ScriptAnalyzer -Path ./auto-clipboard-monitor.ps1
+          $results | Format-Table -AutoSize | Out-String | Write-Host
+          if ($results | Where-Object { $_.Severity -eq 'Error' }) { exit 1 }

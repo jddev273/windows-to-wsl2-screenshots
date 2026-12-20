@@ -1,8 +1,6 @@
 # Windows-to-WSL2 Screenshot Bridge
 
-🚀 **Auto-save Windows screenshots to WSL2 and paste paths directly into Claude Code, VS Code, or any application that uses WSL2**
-
-⭐ Star this repo if it helps you!
+**Auto-save Windows screenshots to WSL2 and paste paths directly into Claude Code, VS Code, or any application that uses WSL2**
 
 This tool watches the Windows clipboard for screenshots, saves them into your current WSL user's `~/.screenshots/` directory, and puts the WSL file path on the shared clipboard so it is ready to paste.
 
@@ -52,7 +50,7 @@ The launcher waits for a Windows-authored `~/.screenshots/monitor.ready` marker 
 
 Stopping uses a small control-file handshake: WSL writes `~/.screenshots/monitor.stop`, the PowerShell loop exits itself, and PowerShell removes the ready/stop markers. This avoids depending on Linux signals being forwarded through WSL to terminate a Windows process.
 
-## 🎬 Demo
+## Demo
 
 ![Screenshot showing the tool in action](demo-screenshot.png)
 
@@ -85,8 +83,8 @@ A stale `monitor.pid` is rejected using the Linux process start time rather than
 - `~/.screenshots/monitor.pid` tracks the WSL interop relay PID plus Linux process start time so reused/stale Linux PIDs are not mistaken for the current launch.
 - `~/.screenshots/monitor.ready` is written by Windows PowerShell after initialization; `monitor.stop` is the WSL-to-Windows graceful shutdown request.
 - The PowerShell side receives both the Windows-accessible save directory and the native WSL path explicitly; it does not try to guess the active distribution or WSL username.
-- Developed with Claude Code; contributions and compatibility reports are welcome.
+- Contributions and compatibility reports are welcome.
 
 ---
 
-**Created by Johann Döwa** | Made with ❤️ for the Claude Code community
+**Created by Johann Dowa**
